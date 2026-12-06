@@ -39,3 +39,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Docker credentials
+.docker/
+docker-config.json
+
+# Kubernetes secrets
+/k8s/secret.yaml
+/k8s/secrets.yaml
+/k8s/*-secret.yaml
+/k8s/*-secrets.yaml
+/k8s/secrets/
+kubeconfig
+.kube/
+
+# Private credentials
+*.key
+*.p12
+*.pfx
+
+# Local editor settings
+.vscode/

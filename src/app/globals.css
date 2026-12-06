@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Wogue Brand Colors */
+  --wogue-ivory: #f6f2ec;
+  --wogue-white: #ffffff;
+  --wogue-black: #111111;
+  --wogue-charcoal: #1a1a1a;
+  --wogue-gray: #6b665f;
+  --wogue-border: #d9d3cb;
+  --wogue-gold: #c8a46a;
+
+  /* Application Colors */
+  --background: var(--wogue-ivory);
+  --foreground: var(--wogue-charcoal);
 }
 
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-wogue-ivory: var(--wogue-ivory);
+  --color-wogue-white: var(--wogue-white);
+  --color-wogue-black: var(--wogue-black);
+  --color-wogue-charcoal: var(--wogue-charcoal);
+  --color-wogue-gray: var(--wogue-gray);
+  --color-wogue-border: var(--wogue-border);
+  --color-wogue-gold: var(--wogue-gold);
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+
+@keyframes wogue-popup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wogue-circle-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wogue-tick-draw {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wogue-popup-enter {
+  animation: wogue-popup-enter 350ms ease-out both;
+}
+
+.wogue-success-circle {
+  animation: wogue-circle-enter 450ms ease-out both;
+}
+
+.wogue-success-tick {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: wogue-tick-draw 450ms ease-out 250ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wogue-popup-enter,
+  .wogue-success-circle,
+  .wogue-success-tick {
+    animation: none;
+  }
+
+  .wogue-success-tick {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wogue-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, -6px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }

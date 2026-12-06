@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  output: "standalone",
 
   experimental: {
     agentUpgrade: "security",
@@ -28,5 +29,7 @@ const nextConfig: NextConfig = {
     },
   },
 };
+
+
 
 export default nextConfig;

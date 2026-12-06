@@ -1,0 +1,19 @@
+services:
+  wogue:
+    container_name: wogue-app
+    image: wogue:local
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?Missing Supabase URL}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?Missing Supabase publishable key}
+
+    env_file:
+      - .env.local
+
+    ports:
+      - "127.0.0.1:3001:3000"
+
+    restart: unless-stopped
