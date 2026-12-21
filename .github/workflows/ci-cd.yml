@@ -45,7 +45,7 @@ jobs:
 
   deploy:
     needs: build-and-push
-    if: github.ref == 'refs/heads/main'
+    if: ${{ false }}
     runs-on: [self-hosted, Windows, X64]
 
     steps:
